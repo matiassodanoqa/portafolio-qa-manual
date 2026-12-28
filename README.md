@@ -37,3 +37,42 @@ Este repositorio documenta mis pruebas manuales reales, casos de prueba y report
   4. Observar las fotografías de los productos en el catálogo.
 * **Resultado Actual:** Todos los productos muestran exactamente la misma imagen de un perro en lugar de su foto real.
 * **Resultado Esperado:** Cada producto debe mostrar la fotografía correspondiente a su nombre y descripción.
+
+---
+
+## 4. Pruebas de API REST Ejecutadas (JSONPlaceholder / Hoppscotch)
+
+| ID | Endpoint / Acción | Método HTTP | Código Esperado | Resultado Real | Estado |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **API-001** | Obtener usuario existente (`/users/1`) | `GET` | `200 OK` | Devolvió `"Leanne Graham"` / `"Sincere@april.biz"`. | **Pass** |
+| **API-002** | Consultar usuario inexistente (`/users/999`) | `GET` | `404 Not Found` | Devolvió `{}` y código `404`. | **Pass** |
+| **API-003** | Crear nuevo usuario (`/users`) con Body JSON | `POST` | `201 Created` | Devolvió código `201` con `"id": 11`. | **Pass** |
+
+---
+
+## 5. Ejercicio Integrador: API (`POST`) + JSON + Validación SQL
+
+**Payload JSON enviado (`POST /productos`):**
+* **Código HTTP esperado:** `201 Created`
+
+```json
+{
+  "nombre": "Mouse Gamer",
+  "precio": 25000,
+  "en_stock": true
+}
+
+-- Confirmar que el producto creado por la API se guardó en la tabla
+SELECT *
+FROM productos
+WHERE nombre = 'Mouse Gamer';
+
+-- Verificar todos los pedidos realizados por un usuario específico
+SELECT *
+FROM pedidos
+WHERE usuario = 'standard_user';
+
+-- Listar pedidos con monto mayor a $50
+SELECT id_pedido, total
+FROM pedidos
+WHERE total > 50;
